@@ -1,76 +1,70 @@
 # AI 智能体研发局 · 网站
 
-《智能体研发》的下载站。纯静态页面，没有构建工具和外部依赖，双击 `index.html` 也能看（前提是 `data/site.data.js` 已生成）。
+《智能体研发》的官网：浏览器直接开玩 + Windows 版下载。已发布在 GitHub Pages：
+
+**https://richardzhou77-byte.github.io/ai-agent-lab/**
+
+仓库：https://github.com/richardzhou77-byte/ai-agent-lab（公开）
 
 ## 目录
 
 ```
-index.html              页面结构（改文案优先改 data/site.json）
-play/                   浏览器版游戏（Godot Web 导出：index.html + .wasm + .pck）
-assets/css/site.css     样式（深蓝 + 金）
-assets/js/site.js       渲染下载信息、智能体图鉴、更新日志、FAQ、在线试玩
-assets/img/             截图、立绘、图标
+index.html              页面结构
+play/                   浏览器版游戏（Godot Web 导出，由 tools/build-web.ps1 生成）
+assets/css|js|img       样式、渲染脚本、截图与立绘
 data/site.json          ★ 内容源：版本、日期、下载项、智能体、FAQ、更新日志
 data/site.data.js       ↑ 由 tools/build.ps1 生成，勿手改
-downloads/              ★ 玩家下载的文件
-tools/build.ps1         读取 site.json + 扫描 downloads，生成 site.data.js（含大小与 SHA256）
-tools/serve.ps1         本地预览服务器
+downloads/              玩家下载的 Windows 包
+tools/build.ps1         扫描 downloads 并生成 site.data.js（大小 + SHA256）
+tools/build-web.ps1     从 Godot 工程重新导出 play/
+tools/subset_font.py    下载字体子集化（16.9 MB → 0.5 MB）
+tools/serve.ps1         本地预览
 启动网站.bat            双击启动本地服务并打开浏览器
 ```
 
-## 在线试玩怎么来的
+## 日常改东西
 
-`play/` 是同一个 Godot 工程的 Web 导出，不单独维护：
+| 想改什么 | 怎么做 | 多久生效 |
+|---|---|---|
+| 文案、FAQ、版本号、下载链接 | 改 `data/site.json` → 跑 `tools\build.ps1` → GitHub Desktop 提交推送 | 推送后约 1 分钟 |
+| 换 Windows 安装包 | 新 zip 放进 `downloads/`，改 `site.json` 里的 `file` → `build.ps1` → 推送 | 同上 |
+| 游戏本身更新 | 在 Godot 里改好 → 跑 `tools\build-web.ps1 -Publish`（会重新导出 play/ 并推送） | 同上 |
+| 换立绘/截图 | 替换 `assets/img/` 下同名文件 → 推送 | 同上 |
 
-1. 在 Godot 打开 `C:\Users\13366\Documents\卡牌`，项目 → 导出 → 选择 **Web**（预设需勾选 `variant/thread_support=false`，用 nothreads 模板）。
-2. 导出到 `build/web/index.html`。
-3. 把 `build/web/` 里的全部文件复制到本站 `play/`，覆盖旧的。
+推送可以用 GitHub Desktop：`File → Add local repository` 选本目录，之后每次改完在左下角填一句说明点 **Commit to main**，再点 **Push origin**。
 
-站点用 iframe 嵌入 `play/index.html`，点击“开始试玩”才加载（首屏不下载 60 MB）。`?play=1` 可直接进入试玩，例如 `http://127.0.0.1:8848/?play=1`。
+## 重新导出浏览器版
 
-注意：`play/index.wasm` 约 39.5 MB、`play/index.pck` 约 20 MB，托管方需要允许较大的单文件（GitHub Pages 单文件上限 100 MB 可以；Cloudflare Pages 单文件上限 25 MB 不行，需要改用 R2 或对象存储）。
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\build-web.ps1
+# 加 -Publish 可自动提交并推送
+```
 
-## 发新版（三步）
+脚本做的事：复制 `C:\Users\13366\Documents\卡牌` 到临时目录 → 子集化中文字体 → 写入 Web 导出预设 → 用 Godot 4.7.2 导出 → 覆盖本站 `play/`。
 
-1. **导出游戏**：在 Godot 打开 `C:\Users\13366\Documents\卡牌`，项目 → 导出 → Windows Desktop，导出到 `build\智能体研发.exe`（资源内嵌，单文件）。
-2. **打包并改名**：把 exe 重命名为 `AI-Agent-Lab.exe`，压缩成 `downloads/AI-Agent-Lab-v<版本>-win64.zip`，解压后根目录直接是 exe。
-3. **改配置并重新生成**：编辑 `data/site.json`
-   - `version`、`releaseDate`
-   - `downloads[0].file` 指向新的 zip
-   - `changelog` 数组最前面加一条新版本
-   - 需要的话改 `agents` / `faq` / `requirements`
+依赖：Godot 4.7.2 控制台版（路径写死在脚本参数里，可用 `-Godot` 覆盖）、`pip install fonttools`。
 
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File tools\build.ps1
-   ```
-
-   脚本会校验文件是否存在，并把 `size`、`sha256` 写进 `data/site.data.js`。页面上的版本号、下载按钮、文件大小、校验值都来自这里。
-
-只改文案（介绍、FAQ、图鉴）时，同样改 `data/site.json` 后跑一次 `build.ps1`，`index.html` 一般不用动。
+> 为什么 Web 包从 20 MB 降到 7 MB：`agent_game.tscn` 的主题引用了 16.9 MB 的 NotoSansSC 完整中文字体，但游戏实际只用到约 900 个字。子集化后字体 0.46 MB，中文显示不变。
 
 ## 本地预览
 
-**最省事**：双击 `启动网站.bat`，它会启动本地服务并自动打开浏览器（默认端口 8848）。
-
-命令行方式：
+双击 `启动网站.bat`（默认端口 8848），或：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\serve.ps1
-# 打开 http://127.0.0.1:8123/
 ```
 
-或者直接双击 `index.html`——站点是纯静态的，用 `file://` 打开也能正常显示和下载。
+也可以直接双击 `index.html`——纯静态，`file://` 也能正常显示和下载。
 
-## 部署
+## GitHub Pages 设置
 
-整个目录就是站点，上传到任意静态托管即可（GitHub Pages、Cloudflare Pages、Netlify、对象存储 + CDN）。没有后端、没有数据库、没有第三方请求；字体使用系统字体。
-
-注意：`downloads/` 里的压缩包比较大（当前约 55 MB），部分静态托管限制单文件大小，必要时把 zip 放到对象存储，再把 `data/site.json` 里的 `file` 改成完整 URL。
+- 仓库 Settings → Pages：Source 选 `Deploy from a branch`，Branch `main` / 根目录
+- 仓库根目录的 `.nojekyll` 让 Pages 跳过 Jekyll 处理
+- 推送后自动构建，约 1 分钟
 
 ## 游戏本体
 
 - 来源工程：`C:\Users\13366\Documents\卡牌`（Godot 4.7.2，GL Compatibility）
-- 入口场景：`res://agent_game.tscn` → `scripts/agent_game.gd`，F5 直接进入《智能体研发》主菜单
+- 入口场景：`res://agent_game.tscn` → `scripts/agent_game.gd`
 - 玩法脚本：`research_view.gd`（界面）、`research_model.gd`（规则）、`research_catalog.gd`（牌库与牌文）、`agent_effects.gd`（牌效）
 - 牌库数据：`assets/decks/company_agents.json`（12 名智能体、12 张研发牌）
-- 立绘：`assets/research_art/*.png`（网站用的是压缩到 480×480 的 JPEG）
