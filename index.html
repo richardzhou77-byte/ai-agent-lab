@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 智能体研发局 · 智能体研发</title>
+<meta name="description" content="AI 智能体研发局：2–4 人同机对战的智能体研发牌桌。投入研发牌，把扣置智能体研发到归属、独立或突破，用公众认可赢下这一局。Windows 版免费下载。">
+<meta name="theme-color" content="#070d17">
+<meta property="og:title" content="AI 智能体研发局 · 智能体研发">
+<meta property="og:description" content="在各自的实验室里研发智能体，争取公众认可。12 名智能体，2–4 人同机对战。">
+<meta property="og:image" content="assets/img/menu.png">
+<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="#top" aria-label="AI 智能体研发局 首页">
+      <img class="brand__mark" src="assets/img/mark.svg" alt="" width="28" height="28">
+      <span class="brand__text">
+        <strong>AI 智能体研发局</strong>
+        <em>AI Agent Lab</em>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#play">在线试玩</a>
+      <a href="#how">玩法</a>
+      <a href="#agents">智能体图鉴</a>
+      <a href="#shots">画面</a>
+      <a href="#download">下载</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <span class="pill" data-site-version>v2.0.0</span>
+      <a class="btn btn--sm" href="#download">下载</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="展开导航">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot"></span>2–4 人同机对战 · 智能体研发</p>
+        <h1>在各自的实验室里<br><span class="hl">研发智能体</span></h1>
+        <p class="lede" data-site-description>
+          2–4 人同机对战。每家公司在自己的实验室里投入研发牌，把智能体从扣置研发到归属、独立或突破，再用公众认可赢下这一局。
+        </p>
+
+        <div class="cta">
+          <a class="btn btn--primary" href="#play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+            立即试玩
+          </a>
+          <a class="btn btn--ghost" data-download-link href="downloads/AI-Agent-Lab-v2.0.0-win64.zip" data-download-id="win64">下载 Windows 版</a>
+        </div>
+
+        <dl class="meta">
+          <div><dt>版本</dt><dd data-site-version>v2.0.0</dd></div>
+          <div><dt>大小</dt><dd data-download-size>—</dd></div>
+          <div><dt>更新</dt><dd data-site-date>2026-11-30</dd></div>
+          <div><dt>平台</dt><dd>Windows x64</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero__shot">
+        <div class="frame">
+          <img src="assets/img/menu.png" width="1280" height="900" alt="智能体研发主菜单：标题、开始新局按钮与智能体立绘。" fetchpriority="high">
+        </div>
+        <figcaption>主菜单 · 开始新局 / 继续对局</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="游戏概况">
+    <div class="wrap stats__grid">
+      <div class="stat"><b>12</b><span>名智能体，扣置研发</span></div>
+      <div class="stat"><b>8</b><span>点归属，超过即独立</span></div>
+      <div class="stat"><b>2–4</b><span>人同机轮流</span></div>
+      <div class="stat"><b>12→7</b><span>轮上限随人数递减</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">一局是怎么走的</p>
+        <h2>四个阶段，一条研发线</h2>
+        <p class="section__lede">开始 → 摸 1 张 → 出任意张研发牌 → 结束并交接。把研发牌拖到目标格位，点牌叠可以查看明细。</p>
+      </header>
+
+      <ol class="phases">
+        <li class="phase">
+          <span class="phase__no">01</span>
+          <h3>开始</h3>
+          <p>可选：用一次智能体的归属效果。每回合的次数有限，用完即止。</p>
+        </li>
+        <li class="phase">
+          <span class="phase__no">02</span>
+          <h3>摸牌</h3>
+          <p>摸 1 张研发牌。研发值按牌面计算，没有费用，也没有优先级换算。</p>
+        </li>
+        <li class="phase">
+          <span class="phase__no">03</span>
+          <h3>出牌</h3>
+          <p>任意张，也可以不出，逐张结算。扣置中的格位只有本公司能投入。</p>
+        </li>
+        <li class="phase">
+          <span class="phase__no">04</span>
+          <h3>结束</h3>
+          <p>结算完本回合的效果后交接给下一位，固定顺时针。</p>
+        </li>
+      </ol>
+
+      <div class="outcomes">
+        <article class="outcome outcome--hit">
+          <h3>恰好 8 点 · 归属</h3>
+          <p>扣置的智能体翻开，由研发它的公司获得，并触发归属效果。</p>
+        </article>
+        <article class="outcome outcome--over">
+          <h3>超过 8 点 · 独立</h3>
+          <p>跳过归属，智能体直接翻开独立留场。此后所有玩家都能继续投入，研发值最低按 8 点计算。</p>
+        </article>
+        <article class="outcome">
+          <h3>达到阈值 · 突破</h3>
+          <p>首次达到或超过突破阈值（默认 12 点）时，再结算一次突破效果。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="agents">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">牌池公开，身份扣置</p>
+        <h2>智能体图鉴</h2>
+        <p class="section__lede">每名智能体都有归属、独立、突破三档效果。扣置期间只有研发它的公司能查看，翻开后全桌可见。</p>
+      </header>
+      <ul class="agents" id="agentGrid"></ul>
+      <p class="agents__more">另有 <span data-more-agents>Aletheia · Cassandra · Vesta · Midas</span>，共 12 名智能体。</p>
+    </div>
+  </section>
+
+  <section class="section" id="shots">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">真实运行画面</p>
+        <h2>桌面端实际截图</h2>
+      </header>
+      <div class="shots">
+        <figure>
+          <img src="assets/img/table.png" width="1280" height="900" loading="lazy" alt="牌桌：8 个智能体格位扣置，牌效面板与研发牌堆。">
+          <figcaption>牌桌：格位扣置，右下角是当前公司可用的智能体牌效。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/midgame.png" width="1280" height="900" loading="lazy" alt="三人对局中局：已归属的 Vesta、Solon 与独立留场的格位。">
+          <figcaption>中局：已归属的 Vesta 与 Solon，格位显示研发点数与牌叠。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="play">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">无需下载 · 浏览器直接开玩</p>
+        <h2>在线试玩</h2>
+        <p class="section__lede">同一套规则，跑在浏览器里。首次进入需要加载约 60 MB，之后会走浏览器缓存；建议使用桌面版 Chrome 或 Edge。</p>
+      </header>
+
+      <div class="player" id="player">
+        <img class="player__poster" src="assets/img/menu.png" alt="智能体研发主菜单">
+        <div class="player__overlay">
+          <button class="btn btn--primary btn--lg" id="playStart" type="button">开始试玩</button>
+          <p class="player__hint">2–4 人同机对战 · 进度自动保存</p>
+        </div>
+        <div class="player__loading" id="playerLoading" hidden>加载中，首次约需十几秒…</div>
+      </div>
+
+      <p class="player__bar">
+        <a class="player__link" id="playNewWindow" href="play/index.html" target="_blank" rel="noopener">在新窗口打开 ↗</a>
+        <button class="player__link" id="playFull" type="button">全屏</button>
+        <span class="muted">按 Esc 退出全屏</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="download">
+    <div class="wrap download">
+      <header class="section__head">
+        <p class="eyebrow">免费 · 免安装 · 无需联网</p>
+        <h2>下载</h2>
+      </header>
+
+      <div class="download__grid">
+        <div class="card download__card">
+          <div class="download__top">
+            <div>
+              <h3 data-download-label>Windows 版</h3>
+              <p class="muted" data-download-os>Windows 10 / 11 · x64</p>
+            </div>
+            <span class="pill pill--quiet" data-site-version>v2.0.0</span>
+          </div>
+
+          <a class="btn btn--primary btn--block" data-download-link href="downloads/AI-Agent-Lab-v2.0.0-win64.zip" data-download-id="win64">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            下载 <span data-download-size>—</span>
+          </a>
+
+          <p class="download__note" data-download-note>免安装，解压后直接运行 AI-Agent-Lab.exe</p>
+
+          <div class="hash">
+            <span class="hash__label">SHA256</span>
+            <code id="shaText" data-download-sha>—</code>
+            <button class="hash__copy" id="shaCopy" type="button">复制</button>
+          </div>
+        </div>
+
+        <div class="card download__side">
+          <h3>运行要求</h3>
+          <ul class="ticks" id="reqList"></ul>
+          <h3 class="mt">三步开始</h3>
+          <ol class="steps">
+            <li>下载压缩包</li>
+            <li>解压到任意文件夹</li>
+            <li>双击 <code>AI-Agent-Lab.exe</code></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="log">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">更新记录</p>
+        <h2>版本历史</h2>
+      </header>
+      <div class="timeline" id="changelog"></div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="faq">
+    <div class="wrap narrow">
+      <header class="section__head">
+        <p class="eyebrow">常见问题</p>
+        <h2>开始之前</h2>
+      </header>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <img src="assets/img/mark.svg" alt="" width="24" height="24">
+      <div>
+        <strong>AI 智能体研发局</strong>
+        <p class="muted">AI Agent Lab · <span data-site-version>v2.0.0</span></p>
+      </div>
+    </div>
+    <p class="footer__note">
+      智能体是规则里的角色，它们的效果是设计出来的机制，不代表现实中的机器意识或智能水平。
+    </p>
+    <p class="footer__meta muted">
+      <span data-site-engine>Godot 4.7.2</span> · 发布于 <span data-site-date>2026-11-30</span>
+    </p>
+  </div>
+</footer>
+
+<script src="data/site.data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
