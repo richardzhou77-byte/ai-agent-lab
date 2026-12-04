@@ -1,11 +1,11 @@
-/* 由 tools/build.ps1 于 2026-12-01 19:40:42 生成，请勿手工编辑；改 data/site.json 后重新运行。 */
+/* 由 tools/build.ps1 于 2026-12-04 14:13:45 生成，请勿手工编辑；改 data/site.json 后重新运行。 */
 window.SITE = {
     "name":  "AI 智能体研发局",
     "latin":  "AI Agent Lab",
     "tagline":  "公司研发 · 智能体格位 · 公众认可",
     "description":  "2–4 人同机对战。每家公司在自己的实验室里投入研发牌，把智能体从扣置研发到归属、独立或突破，再用公众认可赢下这一局。",
-    "version":  "2.0.0",
-    "releaseDate":  "2026-11-30",
+    "version":  "2.1.0",
+    "releaseDate":  "2026-12-04",
     "engine":  "Godot 4.7.2 · GL Compatibility",
     "play":  {
                  "path":  "play/index.html",
@@ -16,10 +16,10 @@ window.SITE = {
                           "id":  "win64",
                           "label":  "Windows 版",
                           "os":  "Windows 10 / 11 · x64",
-                          "file":  "downloads/AI-Agent-Lab-v2.0.0-win64.zip",
+                          "file":  "downloads/AI-Agent-Lab-v2.1.0-win64.zip",
                           "note":  "免安装，解压后直接运行 AI-Agent-Lab.exe",
-                          "size":  "55.4 MB",
-                          "sha256":  "53146A4E38BBCA6C74D817C49F8DC457DFA3493FE698B0F7E5AC8BE183AB54CA"
+                          "size":  "55.8 MB",
+                          "sha256":  "46E4122A31023718BA887F9E018AD7773EFD7412143A885FA0DC38EC35A77F83"
                       }
                   ],
     "agents":  [
@@ -72,6 +72,16 @@ window.SITE = {
                          "无需联网；对局进度自动保存到本机"
                      ],
     "changelog":  [
+                      {
+                          "version":  "2.1.0",
+                          "date":  "2026-12-04",
+                          "items":  [
+                                        "主菜单换成桌面场景，右侧直接展示 Peitho 与 Chiron 的卡面。",
+                                        "牌桌背景与格位卡面重绘，扣置的智能体统一显示“扣置智能体”标识与牌效。",
+                                        "Peitho、Chiron 换用新立绘。",
+                                        "私看顶牌改为独立的候选面板，可以直接点选收入手牌。"
+                                    ]
+                      },
                       {
                           "version":  "2.0.0",
                           "date":  "2026-11-30",
