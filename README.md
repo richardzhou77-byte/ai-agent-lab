@@ -33,6 +33,14 @@ tools/serve.ps1         本地预览
 
 推送可以用 GitHub Desktop：`File → Add local repository` 选本目录，之后每次改完在左下角填一句说明点 **Commit to main**，再点 **Push origin**。
 
+如果 `github.com` 连不上（这台网络时常 DNS 被投毒），用自带脚本：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\push.ps1 -Message "更新说明"
+```
+
+脚本会先直连，失败后自动改用可用 IP 绕过 DNS。token 存在 `%USERPROFILE%\.ai-agent-lab\token`（或环境变量 `GH_TOKEN`）。
+
 ## 重新导出浏览器版
 
 ```powershell
