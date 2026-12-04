@@ -22,8 +22,8 @@ if ($LASTEXITCODE -ne 0) { Write-Host "没有需要提交的改动，继续推�
 
 function Try-Push {
     param([string[]]$Extra)
-    $args = @("-C", $site) + $Extra + @("push", $remote, "main")
-    & $git @args 2>&1 | Out-Null
+    $gitArgs = @("-C", $site) + $Extra + @("push", $remote, "main")
+    & $git @gitArgs 2>&1 | Out-Null
     return $LASTEXITCODE -eq 0
 }
 
