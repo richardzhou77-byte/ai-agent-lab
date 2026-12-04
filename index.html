@@ -27,6 +27,7 @@
     <nav class="nav" id="nav" aria-label="主导航">
       <a href="#play">在线试玩</a>
       <a href="#how">玩法</a>
+      <a href="#lan">联机</a>
       <a href="#agents">智能体图鉴</a>
       <a href="#shots">画面</a>
       <a href="#download">下载</a>
@@ -136,6 +137,29 @@
     </div>
   </section>
 
+  <section class="section" id="lan">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">同一 Wi-Fi · 无需服务器</p>
+        <h2>局域网联机</h2>
+        <p class="section__lede">房主的电脑就是服务端。建房后把「局域网地址 + 邀请码」发给朋友，人齐即可开始；手牌只发给本人，其他人只看到张数。</p>
+      </header>
+      <div class="lan__grid">
+        <figure class="lan__shot">
+          <img src="assets/img/lan.png" width="1280" height="900" loading="lazy" alt="房主大厅：邀请码、局域网地址、已加入玩家与开始对局按钮。">
+          <figcaption>房主大厅：邀请码、本机地址、已加入的玩家。</figcaption>
+        </figure>
+        <ol class="lan__steps">
+          <li><b>房主</b>点「联机 · 创建房间」，选 2–4 人。</li>
+          <li>把屏幕上的邀请码和局域网地址发给朋友。</li>
+          <li><b>其他人</b>点「联机 · 加入房间」，填写地址与邀请码。</li>
+          <li>人齐后房主点「开始对局」；若连不上，在防火墙放行 UDP 7777。</li>
+        </ol>
+      </div>
+      <p class="lan__note">联机为服主权威：操作先发到房主、由房主结算后再广播，因此各端看到的牌桌始终一致；玩家掉线时本局会中止并提示。</p>
+    </div>
+  </section>
+
   <section class="section section--tint" id="agents">
     <div class="wrap">
       <header class="section__head">
@@ -160,8 +184,8 @@
           <figcaption>开局准备：2–4 人、每人格位与起手牌在这里确认。</figcaption>
         </figure>
         <figure>
-          <img src="assets/img/table.png" width="1280" height="900" loading="lazy" alt="牌桌中局：Vesta 突破 12 点、Morpheus 归属，顶栏显示触发提示。">
-          <figcaption>牌桌：Vesta 突破 12 点、Morpheus 归属，顶栏显示触发提示。</figcaption>
+          <img src="assets/img/table.png" width="1280" height="900" loading="lazy" alt="牌桌中局：Peitho 与 Solon 已归属，格位显示研发点数与距离开局点数。">
+          <figcaption>牌桌：Peitho 与 Solon 已归属，格位显示研发点数与「距离开 N 点」。</figcaption>
         </figure>
       </div>
     </div>

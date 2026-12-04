@@ -228,6 +228,20 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.9em}
 }
 .player__link:hover{color:var(--gold-soft);border-color:var(--gold-soft)}
 
+/* ---------- 局域网联机 ---------- */
+.lan__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.lan__shot{margin:0;min-width:0}
+.lan__shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 30px 60px -40px rgba(0,0,0,.95)}
+.lan__shot figcaption{margin-top:12px;font-size:13px;color:var(--muted)}
+.lan__steps{display:grid;gap:14px;counter-reset:lan}
+.lan__steps li{position:relative;padding-left:38px;font-size:14.5px;color:var(--ink-dim);line-height:1.65}
+.lan__steps li::before{
+  content:counter(lan);counter-increment:lan;position:absolute;left:0;top:1px;
+  width:26px;height:26px;border-radius:50%;border:1px solid var(--line-strong);
+  color:var(--gold);display:grid;place-items:center;font-size:13px;
+}
+.lan__note{margin-top:22px;font-size:13.5px;color:var(--muted);max-width:70ch}
+
 /* ---------- 下载 ---------- */
 .download__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
 .card{

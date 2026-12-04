@@ -70,6 +70,27 @@ powershell -ExecutionPolicy Bypass -File tools\serve.ps1
 - 仓库根目录的 `.nojekyll` 让 Pages 跳过 Jekyll 处理
 - 推送后自动构建，约 1 分钟
 
+## 局域网联机（v2.3.0 起）
+
+游戏内置局域网联机，不需要额外服务器：
+
+- 房主：主菜单 →「联机 · 创建房间」→ 选 2–4 人 → 屏幕显示邀请码与本机局域网地址
+- 其他人：主菜单 →「联机 · 加入房间」→ 填地址与 6 位邀请码
+- 人齐后房主点「开始对局」。连接走 ENet/UDP 7777，连不上时在防火墙放行该端口
+- 房主进程即权威服务端：客户端只发操作意图，手牌只下发给本人（其他人只收到张数），掉线时本局中止并提示
+- 网页版不提供联机（浏览器无法使用 UDP），入口自动隐藏
+
+联机相关代码：`scripts/net.gd`（房间/协议/过滤）、`agent_game.gd`（大厅界面）、`research_view.gd`（`online` 分支）。
+
+自测命令（headless 机器人，会跑完整局）：
+
+```powershell
+# 房主（2 人局）
+godot --headless --path <工程> -- --lan-test-host=2
+# 客户端
+godot --headless --path <工程> -- --lan-test-client=乙
+```
+
 ## 游戏本体
 
 - 来源工程：`C:\Users\13366\Documents\卡牌`（Godot 4.7.2，GL Compatibility）

@@ -1,11 +1,11 @@
-/* 由 tools/build.ps1 于 2026-12-04 16:15:08 生成，请勿手工编辑；改 data/site.json 后重新运行。 */
+/* 由 tools/build.ps1 于 2026-12-05 00:03:41 生成，请勿手工编辑；改 data/site.json 后重新运行。 */
 window.SITE = {
     "name":  "AI 智能体研发局",
     "latin":  "AI Agent Lab",
     "tagline":  "公司研发 · 智能体格位 · 公众认可",
     "description":  "2–4 人同机对战。每家公司在自己的实验室里投入研发牌，把智能体从扣置研发到归属、独立或突破，再用公众认可赢下这一局。",
-    "version":  "2.2.0",
-    "releaseDate":  "2026-12-04",
+    "version":  "2.3.0",
+    "releaseDate":  "2026-12-05",
     "engine":  "Godot 4.7.2 · GL Compatibility",
     "play":  {
                  "path":  "play/index.html",
@@ -16,10 +16,10 @@ window.SITE = {
                           "id":  "win64",
                           "label":  "Windows 版",
                           "os":  "Windows 10 / 11 · x64",
-                          "file":  "downloads/AI-Agent-Lab-v2.2.0-win64.zip",
+                          "file":  "downloads/AI-Agent-Lab-v2.3.0-win64.zip",
                           "note":  "免安装，解压后直接运行 AI-Agent-Lab.exe",
-                          "size":  "55.8 MB",
-                          "sha256":  "0B5A4CE56E2530753FCD876E083A587C20AB60D750B5FAC6E51BD95D0771AA9E"
+                          "size":  "52.8 MB",
+                          "sha256":  "C670F109B56342028220D643A942CBEF07FC92A32A5B2BA676D562F4F5845FB3"
                       }
                   ],
     "agents":  [
@@ -72,6 +72,16 @@ window.SITE = {
                          "无需联网；对局进度自动保存到本机"
                      ],
     "changelog":  [
+                      {
+                          "version":  "2.3.0",
+                          "date":  "2026-12-05",
+                          "items":  [
+                                        "新增局域网联机：房主开房，其他玩家凭「局域网地址 + 6 位邀请码」加入，2–4 人。",
+                                        "房主电脑即服务端：权威结算，手牌只发给本人，其他人只看到张数。",
+                                        "断线时本局自动中止并提示，不会卡在无法继续的状态。",
+                                        "牌桌新增「距离开 N 点」提示；网页版仍为本机试玩（浏览器不支持局域网 UDP）。"
+                                    ]
+                      },
                       {
                           "version":  "2.2.0",
                           "date":  "2026-12-04",
