@@ -17,7 +17,9 @@ if (-not $token) { throw "缺少 GitHub token：设置环境变量 GH_TOKEN，�
 $remote = "https://x-access-token:$token@github.com/richardzhou77-byte/ai-agent-lab.git"
 
 & $git -C $site add -A
-& $git -C $site commit -m $Message
+$previous = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+& $git -C $site commit -m $Message 2>&1 | Out-Null
 if ($LASTEXITCODE -ne 0) { Write-Host "没有需要提交的改动，继续推送。" }
 
 function Try-Push {
@@ -37,4 +39,5 @@ foreach ($ip in @("20.205.243.166", "140.82.112.3", "140.82.113.3", "140.82.121.
         exit 0
     }
 }
+$ErrorActionPreference = $previous
 throw "推送失败：检查网络或 token。"
