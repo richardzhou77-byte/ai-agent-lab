@@ -1,10 +1,10 @@
-/* 由 tools/build.ps1 于 2026-12-04 14:13:45 生成，请勿手工编辑；改 data/site.json 后重新运行。 */
+/* 由 tools/build.ps1 于 2026-12-04 16:15:08 生成，请勿手工编辑；改 data/site.json 后重新运行。 */
 window.SITE = {
     "name":  "AI 智能体研发局",
     "latin":  "AI Agent Lab",
     "tagline":  "公司研发 · 智能体格位 · 公众认可",
     "description":  "2–4 人同机对战。每家公司在自己的实验室里投入研发牌，把智能体从扣置研发到归属、独立或突破，再用公众认可赢下这一局。",
-    "version":  "2.1.0",
+    "version":  "2.2.0",
     "releaseDate":  "2026-12-04",
     "engine":  "Godot 4.7.2 · GL Compatibility",
     "play":  {
@@ -16,10 +16,10 @@ window.SITE = {
                           "id":  "win64",
                           "label":  "Windows 版",
                           "os":  "Windows 10 / 11 · x64",
-                          "file":  "downloads/AI-Agent-Lab-v2.1.0-win64.zip",
+                          "file":  "downloads/AI-Agent-Lab-v2.2.0-win64.zip",
                           "note":  "免安装，解压后直接运行 AI-Agent-Lab.exe",
                           "size":  "55.8 MB",
-                          "sha256":  "46E4122A31023718BA887F9E018AD7773EFD7412143A885FA0DC38EC35A77F83"
+                          "sha256":  "0B5A4CE56E2530753FCD876E083A587C20AB60D750B5FAC6E51BD95D0771AA9E"
                       }
                   ],
     "agents":  [
@@ -72,6 +72,15 @@ window.SITE = {
                          "无需联网；对局进度自动保存到本机"
                      ],
     "changelog":  [
+                      {
+                          "version":  "2.2.0",
+                          "date":  "2026-12-04",
+                          "items":  [
+                                        "智能体触发归属 / 独立 / 突破时新增全屏技能演出，每个智能体一套配色与光效。",
+                                        "牌桌顶栏新增触发提示，例如“Vesta · 突破（首次达到 12 点）”。",
+                                        "智能体牌效与牌库同步调整。"
+                                    ]
+                      },
                       {
                           "version":  "2.1.0",
                           "date":  "2026-12-04",
