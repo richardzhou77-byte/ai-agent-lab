@@ -3,11 +3,11 @@
   "latin": "AI Agent Lab",
   "tagline": "公司研发 · 智能体格位 · 公众认可",
   "description": "2–4 人同机对战。每家公司在自己的实验室里投入研发牌，把智能体从扣置研发到归属、独立或突破，再用公众认可赢下这一局。",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "releaseDate": "2026-12-05",
   "engine": "Godot 4.7.2 · GL Compatibility",
   "play": {
-    "path": "play/index.html?v=240",
+    "path": "play/index.html?v=241",
     "note": "浏览器直接开玩，支持同机轮流操作"
   },
   "downloads": [
@@ -24,43 +24,43 @@
   "agents": [
     {
       "name": "Enki",
-      "file": "assets/img/agents/enki.jpg",
-      "note": "传承与开放知识"
+      "file": "assets/img/agents/enki.jpg?v=241",
+      "note": "文明的参与资格"
     },
     {
       "name": "Talos",
-      "file": "assets/img/agents/talos.jpg",
-      "note": "用规则约束保护者"
+      "file": "assets/img/agents/talos.jpg?v=241",
+      "note": "安全与约束"
     },
     {
       "name": "Peitho",
       "file": "assets/img/agents/peitho.jpg",
-      "note": "用定制服务交换隐私"
+      "note": "理想伴侣与欲望"
     },
     {
       "name": "Solon",
-      "file": "assets/img/agents/solon.jpg",
-      "note": "把公共裁决交还给人"
+      "file": "assets/img/agents/solon.jpg?v=241",
+      "note": "公正与裁决权"
     },
     {
       "name": "Chiron",
       "file": "assets/img/agents/chiron.jpg",
-      "note": "增强与精确整合"
+      "note": "生命 3.0 与认知增强"
     },
     {
       "name": "Cloacina",
-      "file": "assets/img/agents/cloacina.jpg",
-      "note": "让低价值样本产生变体"
+      "file": "assets/img/agents/cloacina.jpg?v=241",
+      "note": "荒诞与文化变异"
     },
     {
       "name": "Lazarus",
-      "file": "assets/img/agents/lazarus.jpg",
-      "note": "让旧研发以新形态回归"
+      "file": "assets/img/agents/lazarus.jpg?v=241",
+      "note": "电子亡灵与伟人永存"
     },
     {
       "name": "Morpheus",
-      "file": "assets/img/agents/morpheus.jpg",
-      "note": "迁移研发与共同体"
+      "file": "assets/img/agents/morpheus.jpg?v=241",
+      "note": "共同体与退出自由"
     }
   ],
   "moreAgents": "Aletheia · Cassandra · Vesta · Midas",
@@ -71,6 +71,14 @@
     "无需联网；对局进度自动保存到本机"
   ],
   "changelog": [
+    {
+      "version": "2.4.1",
+      "date": "2026-12-05",
+      "items": [
+        "六位智能体双形态原画重绘，强调表情、姿态与主题道具。",
+        "牌桌与图鉴配色统一为墨蓝、烟青和暖铜。"
+      ]
+    },
     {
       "version": "2.4.0",
       "date": "2026-12-05",
