@@ -3,11 +3,11 @@
   "latin": "AI Agent Lab",
   "tagline": "公司研发 · 智能体格位 · 公众认可",
   "description": "2–4 人同机对战。每家公司在自己的实验室里投入研发牌，把智能体从扣置研发到归属、独立或突破，再用公众认可赢下这一局。",
-  "version": "2.4.3",
+  "version": "2.4.4",
   "releaseDate": "2026-12-05",
   "engine": "Godot 4.7.2 · GL Compatibility",
   "play": {
-    "path": "play/index.html?v=243",
+    "path": "play/index.html?v=244",
     "note": "浏览器直接开玩，支持同机轮流操作"
   },
   "downloads": [
@@ -24,42 +24,42 @@
   "agents": [
     {
       "name": "Enki",
-      "file": "assets/img/agents/enki.jpg?v=243",
+      "file": "assets/img/agents/enki.jpg?v=244",
       "note": "文明的参与资格"
     },
     {
       "name": "Talos",
-      "file": "assets/img/agents/talos.jpg?v=243",
+      "file": "assets/img/agents/talos.jpg?v=244",
       "note": "安全与约束"
     },
     {
       "name": "Peitho",
-      "file": "assets/img/agents/peitho.jpg",
+      "file": "assets/img/agents/peitho.jpg?v=244",
       "note": "理想伴侣与欲望"
     },
     {
       "name": "Solon",
-      "file": "assets/img/agents/solon.jpg?v=243",
+      "file": "assets/img/agents/solon.jpg?v=244",
       "note": "公正与裁决权"
     },
     {
       "name": "Chiron",
-      "file": "assets/img/agents/chiron.jpg",
+      "file": "assets/img/agents/chiron.jpg?v=244",
       "note": "生命 3.0 与认知增强"
     },
     {
       "name": "Cloacina",
-      "file": "assets/img/agents/cloacina.jpg?v=243",
+      "file": "assets/img/agents/cloacina.jpg?v=244",
       "note": "荒诞与文化变异"
     },
     {
       "name": "Lazarus",
-      "file": "assets/img/agents/lazarus.jpg?v=243",
+      "file": "assets/img/agents/lazarus.jpg?v=244",
       "note": "电子亡灵与伟人永存"
     },
     {
       "name": "Morpheus",
-      "file": "assets/img/agents/morpheus.jpg?v=243",
+      "file": "assets/img/agents/morpheus.jpg?v=244",
       "note": "共同体与退出自由"
     }
   ],
@@ -71,6 +71,14 @@
     "无需联网；对局进度自动保存到本机"
   ],
   "changelog": [
+    {
+      "version": "2.4.4",
+      "date": "2026-12-05",
+      "items": [
+        "调整八位智能体的牌面取景，归属与独立状态分别对准人物动作和代表性细节。",
+        "点击已翻开的智能体，可在牌桌底部对照完整双态原画，同时查看该格位的效果和研发牌。"
+      ]
+    },
     {
       "version": "2.4.3",
       "date": "2026-12-05",
