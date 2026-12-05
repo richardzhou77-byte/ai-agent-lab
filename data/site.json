@@ -3,12 +3,12 @@
   "latin": "AI Agent Lab",
   "tagline": "公司研发 · 智能体格位 · 公众认可",
   "description": "2–4 人同机对战。每家公司在自己的实验室里投入研发牌，把智能体从扣置研发到归属、独立或突破，再用公众认可赢下这一局。",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "releaseDate": "2026-12-05",
   "engine": "Godot 4.7.2 · GL Compatibility",
   "play": {
-    "path": "play/index.html",
-    "note": "浏览器直接开玩，首次加载约 60 MB"
+    "path": "play/index.html?v=240",
+    "note": "浏览器直接开玩，支持同机轮流操作"
   },
   "downloads": [
     {
@@ -22,14 +22,46 @@
     }
   ],
   "agents": [
-    { "name": "Enki", "file": "assets/img/agents/enki.jpg", "note": "授权 · 继承与托付" },
-    { "name": "Talos", "file": "assets/img/agents/talos.jpg", "note": "执行 · 切顶与展示" },
-    { "name": "Peitho", "file": "assets/img/agents/peitho.jpg", "note": "授权 · 交换研发牌" },
-    { "name": "Solon", "file": "assets/img/agents/solon.jpg", "note": "抉择 · 摸牌或私看" },
-    { "name": "Chiron", "file": "assets/img/agents/chiron.jpg", "note": "授权 · 校准研发值" },
-    { "name": "Cloacina", "file": "assets/img/agents/cloacina.jpg", "note": "授权 · 播种顶牌" },
-    { "name": "Lazarus", "file": "assets/img/agents/lazarus.jpg", "note": "执行 · 回收牌堆底" },
-    { "name": "Morpheus", "file": "assets/img/agents/morpheus.jpg", "note": "授权 · 移动顶牌" }
+    {
+      "name": "Enki",
+      "file": "assets/img/agents/enki.jpg",
+      "note": "传承与开放知识"
+    },
+    {
+      "name": "Talos",
+      "file": "assets/img/agents/talos.jpg",
+      "note": "用规则约束保护者"
+    },
+    {
+      "name": "Peitho",
+      "file": "assets/img/agents/peitho.jpg",
+      "note": "用定制服务交换隐私"
+    },
+    {
+      "name": "Solon",
+      "file": "assets/img/agents/solon.jpg",
+      "note": "把公共裁决交还给人"
+    },
+    {
+      "name": "Chiron",
+      "file": "assets/img/agents/chiron.jpg",
+      "note": "增强与精确整合"
+    },
+    {
+      "name": "Cloacina",
+      "file": "assets/img/agents/cloacina.jpg",
+      "note": "让低价值样本产生变体"
+    },
+    {
+      "name": "Lazarus",
+      "file": "assets/img/agents/lazarus.jpg",
+      "note": "让旧研发以新形态回归"
+    },
+    {
+      "name": "Morpheus",
+      "file": "assets/img/agents/morpheus.jpg",
+      "note": "迁移研发与共同体"
+    }
   ],
   "moreAgents": "Aletheia · Cassandra · Vesta · Midas",
   "requirements": [
@@ -39,6 +71,15 @@
     "无需联网；对局进度自动保存到本机"
   ],
   "changelog": [
+    {
+      "version": "2.4.0",
+      "date": "2026-12-05",
+      "items": [
+        "重排网站首页，集中呈现试玩、规则和图鉴。",
+        "单机对局接手后自动摸牌，新增牌堆到手牌的翻面动画。",
+        "Windows 下载项保留 2.3.0，可用于局域网房间。"
+      ]
+    },
     {
       "version": "2.3.0",
       "date": "2026-12-05",
@@ -90,7 +131,7 @@
   "faq": [
     {
       "q": "需要联网或注册吗？",
-      "a": "不需要。下载后双击运行即可，2–4 人在同一台电脑上轮流操作。"
+      "a": "网页版无需注册，2–4 人可在同一台设备轮流操作。Windows 版下载解压后也可以离线同机游玩。"
     },
     {
       "q": "一局多久、多少人？",
@@ -105,8 +146,8 @@
       "a": "会。对局进度自动保存在本机，返回主菜单后点「继续对局」可以接着打。"
     },
     {
-      "q": "和原版“纸上牌桌”是什么关系？",
-      "a": "现在是只保留智能体研发玩法的独立版本，原版的卡组编辑、通用牌桌与局域网联机没有打包进来。"
+      "q": "可以联机吗？",
+      "a": "Windows 2.3.0 版支持局域网房间。房主创建房间后，将局域网地址和邀请码发给朋友。网页版支持同机轮流游玩。"
     }
   ]
 }
