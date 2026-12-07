@@ -22,7 +22,6 @@
     text("[data-site-date]", SITE.releaseDate);
     text("[data-site-engine]", SITE.engine);
     text("[data-site-description]", SITE.description);
-    text("[data-more-agents]", SITE.moreAgents);
   }
 
   function downloadById(id) {
@@ -65,14 +64,50 @@
   function renderAgents() {
     if (!SITE || !SITE.agents) return;
     var grid = $("#agentGrid");
-    if (!grid) return;
+    var profile = $("#agent-profile");
+    if (!grid || !profile) return;
     grid.innerHTML = SITE.agents.map(function (agent) {
-      return '<li class="agent">' +
-        "<figure>" +
-        '<img src="' + escapeHtml(agent.file) + '" width="480" height="480" loading="lazy" alt="智能体 ' + escapeHtml(agent.name) + ' 的立绘">' +
-        "<figcaption><b>" + escapeHtml(agent.name) + "</b><span>" + escapeHtml(agent.note) + "</span></figcaption>" +
-        "</figure></li>";
+      var id = agent.name.toLowerCase();
+      return '<li class="agent' + (agent.file ? "" : " agent--text") + '">' +
+        '<a class="agent__link" href="?agent=' + encodeURIComponent(id) + '#agent-profile" data-agent="' + escapeHtml(id) + '">' +
+        (agent.file ? '<img src="' + escapeHtml(agent.file) + '" width="480" height="480" loading="lazy" alt="">' : "") +
+        '<span class="agent__caption"><b>' + escapeHtml(agent.name) + "</b><span>" + escapeHtml(agent.topic) + "</span></span></a></li>";
     }).join("");
+
+    function openProfile() {
+      var id = new URLSearchParams(window.location.search).get("agent");
+      var agent = SITE.agents.find(function (entry) { return entry.name.toLowerCase() === id; });
+      $$("[data-agent]", grid).forEach(function (link) {
+        if (link.dataset.agent === id) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+      profile.hidden = !agent;
+      if (!agent) return;
+      var illustration = agent.file
+        ? '<figure><img src="' + escapeHtml(agent.file) + '" width="480" height="480" alt="' + escapeHtml(agent.name) + ' 的归属与独立立绘"><figcaption>左侧为归属形态，右侧为独立形态</figcaption></figure>' : "";
+      var sections = [["核心理念", "idea"], ["它改变了什么", "change"], ["留下的矛盾", "tension"]].map(function (section) {
+        return "<h4>" + section[0] + "</h4><p>" + escapeHtml(agent[section[1]]) + "</p>";
+      }).join("");
+      var reference = agent.reference
+        ? '<p class="agent-profile__source">' + escapeHtml(agent.reference.note) + ' <a href="' + escapeHtml(agent.reference.url) + '">' + escapeHtml(agent.reference.title) + "</a></p>" : "";
+      profile.innerHTML = '<div class="agent-profile__header"><h3>' + escapeHtml(agent.name) + '</h3><p>' +
+        escapeHtml(agent.title) + '</p></div><div class="agent-profile__layout">' + illustration +
+        '<div class="agent-profile__text">' + sections + '<blockquote>“' + escapeHtml(agent.quote) + "”</blockquote>" +
+        reference + '<a href="#agents">返回智能体列表 ↑</a></div></div>';
+    }
+
+    grid.addEventListener("click", function (event) {
+      var link = event.target.closest("[data-agent]");
+      if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.href !== link.href) history.pushState(null, "", link.href);
+      openProfile();
+      profile.focus({ preventScroll: true });
+      profile.scrollIntoView();
+    });
+    window.addEventListener("popstate", openProfile);
+    openProfile();
+    if (location.hash === "#agent-profile" && !profile.hidden) profile.scrollIntoView();
   }
 
   function renderChangelog() {
