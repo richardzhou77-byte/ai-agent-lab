@@ -3,11 +3,11 @@ window.SITE = {
   "latin": "AI Agent Lab",
   "tagline": "公司研发 · 智能体格位 · 公众认可",
   "description": "2–4 人同机对战。每家公司在自己的实验室里投入研发牌，把智能体从扣置研发到归属、独立或突破，再用公众认可赢下这一局。",
-  "version": "2.4.7",
+  "version": "2.4.8",
   "releaseDate": "2026-12-07",
   "engine": "Godot 4.7.2 · GL Compatibility",
   "play": {
-    "path": "play/index.html?v=247",
+    "path": "play/index.html?v=248",
     "note": "浏览器直接开玩，支持同机轮流操作"
   },
   "downloads": [
@@ -146,6 +146,13 @@ window.SITE = {
     "无需联网；对局进度自动保存到本机"
   ],
   "changelog": [
+    {
+      "version": "2.4.8",
+      "date": "2026-12-07",
+      "items": [
+        "游戏内图鉴展示八位附有双态立绘的智能体及其完整设定。"
+      ]
+    },
     {
       "version": "2.4.7",
       "date": "2026-12-07",
