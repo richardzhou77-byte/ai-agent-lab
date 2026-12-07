@@ -88,12 +88,10 @@
       var sections = [["核心理念", "idea"], ["它改变了什么", "change"], ["留下的矛盾", "tension"]].map(function (section) {
         return "<h4>" + section[0] + "</h4><p>" + escapeHtml(agent[section[1]]) + "</p>";
       }).join("");
-      var reference = agent.reference
-        ? '<p class="agent-profile__source">' + escapeHtml(agent.reference.note) + ' <a href="' + escapeHtml(agent.reference.url) + '">' + escapeHtml(agent.reference.title) + "</a></p>" : "";
       profile.innerHTML = '<div class="agent-profile__header"><h3>' + escapeHtml(agent.name) + '</h3><p>' +
         escapeHtml(agent.title) + '</p></div><div class="agent-profile__layout">' + illustration +
         '<div class="agent-profile__text">' + sections + '<blockquote>“' + escapeHtml(agent.quote) + "”</blockquote>" +
-        reference + '<a href="#agents">返回智能体列表 ↑</a></div></div>';
+        '<a href="#agents">返回智能体列表 ↑</a></div></div>';
     }
 
     grid.addEventListener("click", function (event) {
