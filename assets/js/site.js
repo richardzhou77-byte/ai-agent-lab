@@ -76,22 +76,21 @@
 
     function openProfile() {
       var id = new URLSearchParams(window.location.search).get("agent");
-      var agent = SITE.agents.find(function (entry) { return entry.name.toLowerCase() === id; });
+      var agent = SITE.agents.find(function (entry) { return entry.name.toLowerCase() === id; }) || SITE.agents[0];
+      id = agent.name.toLowerCase();
       $$("[data-agent]", grid).forEach(function (link) {
         if (link.dataset.agent === id) link.setAttribute("aria-current", "true");
         else link.removeAttribute("aria-current");
       });
-      profile.hidden = !agent;
-      if (!agent) return;
+      profile.hidden = false;
       var illustration = agent.file
-        ? '<figure><img src="' + escapeHtml(agent.file) + '" width="480" height="480" alt="' + escapeHtml(agent.name) + ' 的归属与独立立绘"><figcaption>左侧为归属形态，右侧为独立形态</figcaption></figure>' : "";
+        ? '<figure><img src="' + escapeHtml(agent.file) + '" width="480" height="480" alt="' + escapeHtml(agent.name) + ' 的双态立绘"><figcaption><span>归属</span><span>独立</span></figcaption></figure>' : "";
       var sections = [["核心理念", "idea"], ["它改变了什么", "change"], ["留下的矛盾", "tension"]].map(function (section) {
         return "<h4>" + section[0] + "</h4><p>" + escapeHtml(agent[section[1]]) + "</p>";
       }).join("");
-      profile.innerHTML = '<div class="agent-profile__header"><h3>' + escapeHtml(agent.name) + '</h3><p>' +
-        escapeHtml(agent.title) + '</p></div><div class="agent-profile__layout">' + illustration +
-        '<div class="agent-profile__text">' + sections + '<blockquote>“' + escapeHtml(agent.quote) + "”</blockquote>" +
-        '<a href="#agents">返回智能体列表 ↑</a></div></div>';
+      profile.innerHTML = illustration + '<div class="agent-profile__text"><header class="agent-profile__header"><h3>' + escapeHtml(agent.name) +
+        '</h3><p>' + escapeHtml(agent.title) + '</p></header><div class="agent-profile__sections">' + sections +
+        '</div><blockquote>“' + escapeHtml(agent.quote) + '”</blockquote></div>';
     }
 
     grid.addEventListener("click", function (event) {
